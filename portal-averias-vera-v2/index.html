@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar Avería - Climatizaciones Vera</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Climatizaciones Vera</h1>
+            <p class="subtitle">Servicio Técnico de Climatización</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <h2>Reportar Avería</h2>
+                <p class="form-description">Complete el formulario para reportar su avería. Nuestros técnicos le contactarán lo antes posible.</p>
+                
+                <form id="formularioAveria">
+                    <div class="form-group urgencia-group">
+                        <label for="urgencia" class="urgencia-label">⚠️ URGENCIA *</label>
+                        <div class="urgencia-options">
+                            <label class="radio-option">
+                                <input type="radio" name="urgencia" value="normal" required>
+                                <span class="radio-label">Normal</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="urgencia" value="urgente" required>
+                                <span class="radio-label urgente">🔥 URGENTE</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre del cliente *</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan García López">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 600123456" pattern="[0-9]{9}">
+                        <small class="help-text">Introduzca 9 dígitos</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" required placeholder="Ej: cliente@ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="direccion">Dirección *</label>
+                        <input type="text" id="direccion" name="direccion" required placeholder="Ej: Calle Mayor 25, 2ºA, 28001 Madrid">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoEquipo">Tipo de equipo *</label>
+                        <select id="tipoEquipo" name="tipoEquipo" required>
+                            <option value="">Seleccione el tipo de equipo</option>
+                            <option value="aire acondicionado">Aire acondicionado</option>
+                            <option value="calefaccion">Calefacción</option>
+                            <option value="ventilacion">Ventilación</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">¿Qué le pasa? *</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" required placeholder="Describa el problema que presenta su equipo..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fotos">Fotos del problema (máximo 3)</label>
+                        <input type="file" id="fotos" name="fotos" accept="image/*" multiple onchange="previsualizarFotos(event)" capture="false">
+                        <small class="help-text">Puede adjuntar hasta 3 fotos desde su galería o tomarlas con la cámara</small>
+                        <div id="previewFotos" class="preview-fotos"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Enviar Reporte</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p>Climatizaciones Vera - Servicio Técnico 24h</p>
+            <p>Teléfono: 900123456 | Email: averias@climatizacionesvera.es</p>
+        </footer>
+    </div>
+
+    <div id="mensajeExito" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3>¡Avería Reportada!</h3>
+            <p>Su reporte ha sido enviado correctamente.</p>
+            <p class="codigo-referencia">Código de referencia: <span id="codigoReferencia"></span></p>
+            <p>Nuestros técnicos le contactarán en breve.</p>
+            <button class="btn-close" onclick="cerrarModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
